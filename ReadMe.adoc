@@ -1,5 +1,9 @@
 = DistantGreens.charms
 
+= WARNING !!!
+This mod hasnt been maintained in ages and from what Ive seen it seems to break Randomizers!!!
+Might fix it in the future and release the stuff which is already developed- Sorry...
+
 == What is this?
 This is a Hollow Knight Mod adding charms to the game. +
 The charms are planned to be used in further Mods down the line.

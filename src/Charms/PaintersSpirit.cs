@@ -12,17 +12,17 @@ using MonoMod.RuntimeDetour;
 using RandomizerCore.Extensions;
 using SFCore.Utils;
 using UnityEngine;
-using UnityEngine.Experimental.TerrainAPI;
+using UnityEngine.Experimental;
 using Bounds = UnityEngine.Bounds;
 using Object = UnityEngine.Object;
 using Random = System.Random;
 
 namespace DistantGreensCharms.Charms;
 
-public class Painters_Spirit : ACharm
+public class PaintersSpirit : ACharm
 {
-    public static readonly Painters_Spirit Instance = new();
-    public override string SpritePath => "CharmIcons.Painters_Spirit";
+    public static readonly PaintersSpirit Instance = new();
+    public override string SpritePath => "CharmIcons.PaintersSpirit";
     public override string Name => "Painters Spirit";
     public override string Description => "Masterful artists poured their ideas and experience into this charm, \nin the process enlightening the users nail arts.";
     public override int DefaultCost => 2;

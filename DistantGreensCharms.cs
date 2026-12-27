@@ -43,7 +43,7 @@ namespace DistantGreensCharms
         internal static List<ACharm> Charms = new()
         {
             MossMask.Instance,
-            Painters_Spirit.Instance,
+            PaintersSpirit.Instance,
             AshenDecay.Instance
         };
         
@@ -55,6 +55,7 @@ namespace DistantGreensCharms
         
         public override void Initialize()
         {
+            
             Log("Initializing");
 
             Instance = this;
@@ -171,16 +172,6 @@ namespace DistantGreensCharms
             
             if (isRandomized)
             {
-                List<AbstractPlacement> placements = new();
-                foreach ((ItemChanger.Items.CharmItem, CoordinateLocation) pair in Locations.Values)
-                {
-                    pair.Item2.flingType = FlingType.DirectDeposit;
-                    placements.Add(
-                        pair.Item2
-                            .Wrap()
-                    );
-                }
-                PlaceAtAbstractLocations(placements);
                 //maybe Add something for things that need certain locations, LIKE repairs
             }
             else if (bossRush)

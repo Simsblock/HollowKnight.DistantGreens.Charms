@@ -14,8 +14,8 @@ public class MossMaskHUD : AHUDElement
     public override string Name => "Moss-Mask";
     public override string DefaultSpritePath => "HUDIcons.MossMask_0";
     
-    public override float X => -2.15f; 
-    public override float Y => 0.3f; 
+    public override float X => -10.90f; 
+    public override float Y => 6.90f; 
     public override float Scale => 1f;
     //public override GameObject OverrideParent => GameCameras.instance.hudCanvas.FindChildInHierarchy("Health");
     public MossMaskHUDAnimation BreakSpriteAnimation {get; set;}

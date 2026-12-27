@@ -15,20 +15,9 @@
         <Configurations>Debug;Release</Configurations>
         <Platforms>AnyCPU</Platforms>
     </PropertyGroup>
-
-    <!-- Cross-platform path configuration -->
-    <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
-        <!-- Windows default Steam path - adjust as needed -->
-        <HollowKnightPath>C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight</HollowKnightPath>
-    </PropertyGroup>
-    <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
-        <!-- Linux default Steam path - adjust as needed -->
+    
+    <PropertyGroup>
         <HollowKnightPath>$(HOME)/.local/share/Steam/steamapps/common/Hollow Knight</HollowKnightPath>
-    </PropertyGroup>
-
-    <!-- Allow manual override via environment variable -->
-    <PropertyGroup Condition="'$(HOLLOW_KNIGHT_PATH)' != ''">
-        <HollowKnightPath>$(HOLLOW_KNIGHT_PATH)</HollowKnightPath>
     </PropertyGroup>
 
     <!-- Derived paths -->

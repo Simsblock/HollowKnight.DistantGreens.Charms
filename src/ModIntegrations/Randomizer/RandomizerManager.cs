@@ -109,19 +109,15 @@ public static class RandomizerManager
                 }
                 );
         }
-        rb.OnGetGroupFor.Subscribe(0f,
-            (RequestBuilder rb, string item, RequestBuilder.ElementType type, out GroupBuilder gb) =>
+        rb.OnGetGroupFor.Subscribe(0f, (RequestBuilder rb, string item, RequestBuilder.ElementType type, out GroupBuilder gb) => {
+            if (charmNames.Contains(item) && (type == RequestBuilder.ElementType.Unknown || type == RequestBuilder.ElementType.Item))
             {
-                if (charmNames.Contains(item) && 
-                    (type == RequestBuilder.ElementType.Unknown || type == RequestBuilder.ElementType.Item))
-                {
-                    gb = rb.GetGroupFor("Shaman_Stone"); //Get Group for Charms
-                    return true;
-                }
-
-                gb = default;
-                return false;
-            });
+                gb = rb.GetGroupFor("Shaman_Stone");
+                return true;
+            }
+            gb = default;
+            return false;
+        });
     }
     
     //Add charms & locations into pool

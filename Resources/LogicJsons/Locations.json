@@ -6,5 +6,9 @@
   {
     "name": "Painters_Spirit",
     "logic": "GODTUNERUNLOCK + DREAMNAIL>1"
+  },
+  {
+    "name": "Ashen_Decay",
+    "logic": "GODTUNERUNLOCK + DREAMNAIL>1"
   }
 ]

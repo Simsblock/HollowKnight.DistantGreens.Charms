@@ -22,6 +22,6 @@ public abstract class AHUDRowElement
     {
         if(SpriteRenderer is null) SpriteRenderer = GameObject.GetComponent<SpriteRenderer>();
         SpriteRenderer.enabled = visibility;
-        HUDManager.DisplayHUDRowElements();
+        HUDManager.UpdateHUDRowElements();
     }
 }

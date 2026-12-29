@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using DistantGreensCharms.Helper;
+using DistantGreensCharms.HUDElements;
 using DistantGreensCharms.Settings;
 using HutongGames.PlayMaker;
 using Modding;
@@ -50,6 +51,9 @@ public class AshenDecay : ACharm
     public override float Y => 146.40f;
     
     public override CharmState State(LocalSettings s) => s.MossMask;
+    private AshenDecayHUDRow HUD => AshenDecayHUDRow.Instance;
+    
+    
 
     public override void Hook()
     {
@@ -76,6 +80,7 @@ public class AshenDecay : ACharm
         if(!Equipped()) return;
         _remainingChargeTime = _chargeTime;
         _charged = true;
+        HUD.SetVisibility(true);
     }
 
     private void ModHooksOnHeroUpdateHook()
@@ -103,9 +108,13 @@ public class AshenDecay : ACharm
             }
         }
         
-        if (_charged) _remainingChargeTime -= Time.deltaTime;
+        if (_charged)
+        {
+            _remainingChargeTime -= Time.deltaTime;
+            return;
+        }
         if (_remainingChargeTime <= 0f) _charged = false;
-        
+        HUD.SetVisibility(false);
     }
     
     private void OnEnemyHit(On.HealthManager.orig_Hit orig, HealthManager self, HitInstance hitInstance)
@@ -117,17 +126,17 @@ public class AshenDecay : ACharm
         if (_afflictedEnemies.TryGetValue(self, out AfflictionData data)) data.ResetTime(); 
         else _afflictedEnemies.Add(self, new ());
     }
-    /*
      
+    //TESTING
     private void OnEquipCharm(On.GameManager.orig_EquipCharm orig, GameManager self, int charmnum)
     {
         orig(self, charmnum);
-        //if(charmnum == Num) HUD.SetVisibility(true);
+        if(charmnum == Num) HUD.SetVisibility(true);
     }
 
     private void OnUnequipCharm(On.GameManager.orig_UnequipCharm orig, GameManager self, int charmnum)
     {
         orig(self, charmnum);
-        //if(charmnum == Num) HUD.SetVisibility(false);
-    }*/
+        if(charmnum == Num) HUD.SetVisibility(false);
+    }
 }

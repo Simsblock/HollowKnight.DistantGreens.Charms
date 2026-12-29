@@ -30,7 +30,6 @@ namespace DistantGreensCharms
             return Assembly.GetExecutingAssembly().GetName().Version.ToString();
         }
         
-        
         internal static DistantGreensCharms Instance { get; private set; }
         internal static LocalSettings localSettings { get; private set; }
         //internal static GlobalSettings globalSettings { get; private set; }
@@ -46,6 +45,10 @@ namespace DistantGreensCharms
             PaintersSpirit.Instance,
             AshenDecay.Instance
         };
+        
+        //internal static List<ACharm> HudRowCharms = new()
+        //{
+        //};
         
         internal Dictionary<string, Func<bool, bool>> BoolGetters = new();
         internal Dictionary<string, Action<bool>> BoolSetters = new();
@@ -133,6 +136,9 @@ namespace DistantGreensCharms
                 itemTag.Properties["PoolGroup"] = "Charms";
                 Finder.DefineCustomLocation(location);
                 Locations.Add(charm, (item, location));
+                
+                // Hook into RowHUD
+                //if (HudRowCharms.Contains(charm)) HUDManager.AddToHudRowCharmNums(num); (not neccessary, no permanent visible cahrms like baldurs shell)
             }
             //Integrations
             if (ModHooks.GetMod("MenuChanger") != null && ModHooks.GetMod("Randomizer 4") != null)

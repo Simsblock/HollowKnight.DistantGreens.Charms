@@ -29,7 +29,7 @@ public static class HUDManager
         On.GameManager.EquipCharm += OnCharmEquiped;
         On.GameManager.UnequipCharm += OnCharmUnequipped;
 
-        RowRoot.transform.localPosition = new (-12.925f, 4.65f, 1);
+        RowRoot.transform.localPosition = new (-12.425f, 4.65f, 1);
         RowRoot.transform.SetParent(GameCameras.instance.hudCanvas.transform);
         
         _isInitialized = true;
@@ -55,11 +55,12 @@ public static class HUDManager
     private static void OnSaveLoaded(SaveGameData data)
     {
         DistantGreensCharms.Instance.Log("[HUDHelper] Save loaded, recreating HUD");
+        if (data.playerData.equippedCharm_5) baldursShellEquipped = true;
         RecreateAllElements();
         UpdateHUDRowElements();
     }
 
-    //Standard HUD
+    //both
     private static void RecreateAllElements()
     {
         List<AHUDElement> elementsToRecreate = new List<AHUDElement>(HUDElements.Values);
@@ -70,6 +71,18 @@ public static class HUDManager
         }
         
         foreach (var element in elementsToRecreate)
+        {
+            Add(element, isRecreation: true);
+        }
+        
+        List<AHUDRowElement> rowElementsToRecreate = new List<AHUDRowElement>(HUDRowElements.Values);
+        
+        foreach (var element in rowElementsToRecreate)
+        {
+            element.GameObject = null;
+        }
+        
+        foreach (var element in rowElementsToRecreate)
         {
             Add(element, isRecreation: true);
         }
@@ -142,12 +155,12 @@ public static class HUDManager
     //ROW HUD
     public static void UpdateHUDRowElements()
     {
-        float width = -0.7f;
-        if (baldursShellEquipped) width+=1f;
+        float width = -0.5f;
+        if (baldursShellEquipped) width+=1.20f;
         foreach (var pair in HUDRowElements)
         {
             if(!pair.Value.Visible) continue;
-            pair.Value.GameObject.transform.localPosition = new Vector3(width + 0.7f, 0f, 0f);
+            pair.Value.GameObject.transform.localPosition = new Vector3(width + 0.5f, 0f, 0f); //to be radjusted maybe if more shit ever gets added
             width += pair.Value.SpriteWidth + 0.5f;
         }
     }

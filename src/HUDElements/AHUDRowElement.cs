@@ -9,6 +9,8 @@ public abstract class AHUDRowElement
     public virtual string DataName => Name.Replace(" ", "_") ?? default;
     public abstract string DefaultSpritePath { get; }
     public virtual bool Visible => SpriteRenderer.enabled;
+
+    public virtual float SpriteWidth { get; set; }
     
     public virtual void Hook()
     {

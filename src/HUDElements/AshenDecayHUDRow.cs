@@ -4,5 +4,5 @@ public class AshenDecayHUDRow : AHUDRowElement
 {
     public static AshenDecayHUDRow Instance = new();
     public override string Name => "AshenDecay";
-    public override string DefaultSpritePath => "HUDIcons.MossMask_0";
+    public override string DefaultSpritePath => "CharmIcons.AshenDecay";
 }

@@ -39,6 +39,11 @@ namespace DistantGreensCharms
             MossMaskHUD.Instance
         };
         
+        internal static List<AHUDRowElement> AHUDRowElements = new()
+        {
+            AshenDecayHUDRow.Instance
+        };
+        
         internal static List<ACharm> Charms = new()
         {
             MossMask.Instance,
@@ -46,9 +51,10 @@ namespace DistantGreensCharms
             AshenDecay.Instance
         };
         
-        //internal static List<ACharm> HudRowCharms = new()
-        //{
-        //};
+        internal static List<ACharm> HudRowCharms = new()
+        {
+            AshenDecay.Instance
+        };
         
         internal Dictionary<string, Func<bool, bool>> BoolGetters = new();
         internal Dictionary<string, Action<bool>> BoolSetters = new();
@@ -65,6 +71,11 @@ namespace DistantGreensCharms
             HUDManager.Hook();
 
             foreach (AHUDElement hudElement in AHUDElements)
+            {
+                //Hook HUDElement to HUDManager
+                hudElement.Hook();
+            }
+            foreach (AHUDRowElement hudElement in AHUDRowElements)
             {
                 //Hook HUDElement to HUDManager
                 hudElement.Hook();
@@ -138,7 +149,7 @@ namespace DistantGreensCharms
                 Locations.Add(charm, (item, location));
                 
                 // Hook into RowHUD
-                //if (HudRowCharms.Contains(charm)) HUDManager.AddToHudRowCharmNums(num); (not neccessary, no permanent visible cahrms like baldurs shell)
+                if (HudRowCharms.Contains(charm)) HUDManager.AddToHudRowCharmNums(num);
             }
             //Integrations
             if (ModHooks.GetMod("MenuChanger") != null && ModHooks.GetMod("Randomizer 4") != null)

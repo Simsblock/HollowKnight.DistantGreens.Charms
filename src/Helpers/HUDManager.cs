@@ -19,7 +19,7 @@ public static class HUDManager
     private static Dictionary<string, AHUDRowElement> HUDRowElements = new();
     private static GameObject RowRoot = new GameObject();
     private static bool baldursShellEquipped = false;
-    private static List<int> HudRowCharmNums = new() {};
+    private static List<int> HudRowCharmNums = new() {5};
     
     public static void Hook()
     {
@@ -29,7 +29,7 @@ public static class HUDManager
         On.GameManager.EquipCharm += OnCharmEquiped;
         On.GameManager.UnequipCharm += OnCharmUnequipped;
 
-        RowRoot.transform.localPosition = new (-12.9f, 4.5f, 1);
+        RowRoot.transform.localPosition = new (-12.925f, 4.65f, 1);
         RowRoot.transform.SetParent(GameCameras.instance.hudCanvas.transform);
         
         _isInitialized = true;
@@ -143,13 +143,12 @@ public static class HUDManager
     public static void UpdateHUDRowElements()
     {
         float width = 0f;
-        if (baldursShellEquipped) width+=0.25f;
+        if (baldursShellEquipped) width+=1f;
         foreach (var pair in HUDRowElements)
         {
             if(!pair.Value.Visible) continue;
-            pair.Value.GameObject.transform.localPosition = new Vector3(width + 0.5f, 0f, 0f);
+            pair.Value.GameObject.transform.localPosition = new Vector3(width + 0.7f, 0f, 0f);
             width += pair.Value.SpriteWidth + 0.5f;
-            pair.Value.GameObject.transform.SetParent(GameCameras.instance.hudCanvas.transform);//RowRoot.transform);
         }
     }
 

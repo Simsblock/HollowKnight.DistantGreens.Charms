@@ -142,7 +142,7 @@ public static class HUDManager
     //ROW HUD
     public static void UpdateHUDRowElements()
     {
-        float width = 0f;
+        float width = -0.7f;
         if (baldursShellEquipped) width+=1f;
         foreach (var pair in HUDRowElements)
         {

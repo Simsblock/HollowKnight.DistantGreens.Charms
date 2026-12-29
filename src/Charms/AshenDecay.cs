@@ -109,9 +109,10 @@ public class AshenDecay : ACharm
         if (_charged)
         {
             _remainingChargeTime -= Time.deltaTime;
-            return;
         }
-        if (_remainingChargeTime <= 0f) _charged = false;
+
+        if (_remainingChargeTime > 0f || !_charged) return;
+        _charged = false;
         HUD.SetVisibility(false);
     }
     

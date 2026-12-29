@@ -57,8 +57,8 @@ public class AshenDecay : ACharm
 
     public override void Hook()
     {
-        //On.GameManager.EquipCharm += OnEquipCharm;
-        //On.GameManager.UnequipCharm += OnUnequipCharm;
+        On.GameManager.EquipCharm += OnEquipCharm;
+        On.GameManager.UnequipCharm += OnUnequipCharm;
         On.HealthManager.Hit += OnEnemyHit;
         On.HeroController.Start += ModifySpellControlFsm;
         ModHooks.HeroUpdateHook += ModHooksOnHeroUpdateHook;
@@ -80,7 +80,7 @@ public class AshenDecay : ACharm
         if(!Equipped()) return;
         _remainingChargeTime = _chargeTime;
         _charged = true;
-        HUD.SetVisibility(true);
+        //HUD.SetVisibility(true);
     }
 
     private void ModHooksOnHeroUpdateHook()
@@ -114,7 +114,7 @@ public class AshenDecay : ACharm
             return;
         }
         if (_remainingChargeTime <= 0f) _charged = false;
-        HUD.SetVisibility(false);
+        //HUD.SetVisibility(false);
     }
     
     private void OnEnemyHit(On.HealthManager.orig_Hit orig, HealthManager self, HitInstance hitInstance)

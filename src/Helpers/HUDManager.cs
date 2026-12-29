@@ -19,17 +19,17 @@ public static class HUDManager
     private static Dictionary<string, AHUDRowElement> HUDRowElements = new();
     private static GameObject RowRoot = new GameObject();
     private static bool baldursShellEquipped = false;
-    private static List<int> HudRowCharmNums = new() {5};
+    private static List<int> HudRowCharmNums = new() {};
     
     public static void Hook()
     {
         if (_isInitialized) return;
         
         ModHooks.AfterSavegameLoadHook += OnSaveLoaded;
-        On.GameManager.EquipCharm += BaldurShellEquip;
-        On.GameManager.UnequipCharm += BaldurShellUnEquip;
+        On.GameManager.EquipCharm += OnCharmEquiped;
+        On.GameManager.UnequipCharm += OnCharmUnequipped;
 
-        RowRoot.transform.localPosition = new (-9, 5, 1);
+        RowRoot.transform.localPosition = new (-12.9f, 4.5f, 1);
         RowRoot.transform.SetParent(GameCameras.instance.hudCanvas.transform);
         
         _isInitialized = true;
@@ -37,7 +37,7 @@ public static class HUDManager
     }
     
     //ROW HUD
-    private static void BaldurShellEquip(On.GameManager.orig_EquipCharm orig, GameManager self, int charmnum)
+    private static void OnCharmEquiped(On.GameManager.orig_EquipCharm orig, GameManager self, int charmnum)
     {
         orig(self, charmnum);
         if(charmnum==5) baldursShellEquipped = true;
@@ -45,7 +45,7 @@ public static class HUDManager
     }
     
     //ROW HUD
-    private static void BaldurShellUnEquip(On.GameManager.orig_UnequipCharm orig, GameManager self, int charmnum)
+    private static void OnCharmUnequipped(On.GameManager.orig_UnequipCharm orig, GameManager self, int charmnum)
     {
         orig(self, charmnum);
         if(charmnum==5) baldursShellEquipped = false;
@@ -122,12 +122,11 @@ public static class HUDManager
         hudElement.SpriteRenderer.enabled = false;
         hudElement.SpriteRenderer.sprite = SpriteManager.Get(hudElement.DefaultSpritePath);
         
-        float spriteSize = hudElement.SpriteRenderer.sprite.bounds.size.x; // only X!!!!
-        //gameObject.transform.localPosition = new Vector3(-9, 5, 1);
-        float scale = 1f / spriteSize;
+        hudElement.SpriteWidth = hudElement.SpriteRenderer.sprite.bounds.size.x;
+        float scale = 1f / hudElement.SpriteWidth;
         gameObject.transform.localScale = Vector3.one * scale;
 
-        gameObject.transform.SetParent(GameCameras.instance.hudCanvas.transform);//RowRoot.transform);
+        gameObject.transform.SetParent(RowRoot.transform);
         
         if (!isRecreation && !HUDRowElements.ContainsKey(hudElement.Name)) HUDRowElements.Add(hudElement.Name, hudElement);
         else GetElement(hudElement.Name).GameObject = gameObject;
@@ -143,13 +142,13 @@ public static class HUDManager
     //ROW HUD
     public static void UpdateHUDRowElements()
     {
-        int i = 0;
-        if (baldursShellEquipped) i++;
+        float width = 0f;
+        if (baldursShellEquipped) width+=0.25f;
         foreach (var pair in HUDRowElements)
         {
             if(!pair.Value.Visible) continue;
-            i++;
-            //pair.Value.GameObject.transform.localPosition = new Vector3(-9 + (1) * i, 5, 1);
+            pair.Value.GameObject.transform.localPosition = new Vector3(width + 0.5f, 0f, 0f);
+            width += pair.Value.SpriteWidth + 0.5f;
             pair.Value.GameObject.transform.SetParent(GameCameras.instance.hudCanvas.transform);//RowRoot.transform);
         }
     }

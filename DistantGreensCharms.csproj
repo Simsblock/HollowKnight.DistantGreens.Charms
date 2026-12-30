@@ -395,6 +395,6 @@
     </ItemGroup>
     <ItemGroup>
         <None Include=".gitignore"/>
-        <None Include="ReadMe.adoc"/>
+        <None Include="ReadMe.md"/>
     </ItemGroup>
 </Project>
